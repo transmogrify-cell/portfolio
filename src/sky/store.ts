@@ -97,8 +97,14 @@ export async function loadWeather(at: { lat: number; lon: number; place: string 
     timezone: "auto",
   });
   try {
-    const res = await fetch(`https://api.open-meteo.com/v1/forecast?${q}`, { signal: AbortSignal.timeout(9000) });
-    if (!res.ok) throw new Error(String(res.status));
+    // The free weather service is sometimes busy for a moment, so ask up to three times.
+    let res: Response | null = null;
+    for (const pause of [0, 2500, 6000]) {
+      if (pause) await new Promise((r) => setTimeout(r, pause));
+      res = await fetch(`https://api.open-meteo.com/v1/forecast?${q}`, { signal: AbortSignal.timeout(9000) }).catch(() => null);
+      if (res?.ok) break;
+    }
+    if (!res?.ok) throw new Error("no weather");
     const c = (await res.json()).current;
     const live: Live = {
       temp: c.temperature_2m,
