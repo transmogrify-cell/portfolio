@@ -69,7 +69,7 @@ export function Post({ slot }: { slot: Slot }) {
     const dt = Math.min(d, 0.05);
     const o = st.current;
     const still = !useSky.getState().motion;
-    const t = s.clock.elapsedTime;
+    const t = useSky.getState().motion ? s.clock.elapsedTime : 2;
     camera.fov = 30;
     camera.position.set(0, 0.55, 8.1 / Math.min(1, camera.aspect / 0.95));
     camera.lookAt(0, -0.12, 0);

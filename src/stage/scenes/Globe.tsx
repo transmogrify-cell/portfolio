@@ -330,7 +330,7 @@ function Flurry({ slot, stir, count }: { slot: Slot; stir: React.RefObject<{ v: 
     const st = stir.current;
     st.v = Math.max(0, st.v - dt * 0.42 * (0.3 + st.v));
     st.spin *= Math.exp(-dt * 0.8);
-    const t = s.clock.elapsedTime;
+    const t = useSky.getState().motion ? s.clock.elapsedTime : 2;
     const w = st.v;
     const drag = 1 - Math.exp(-dt * 3.4);
     for (let i = 0; i < a.length; i += 3) {
@@ -461,7 +461,7 @@ export function Globe({ slot }: { slot: Slot }) {
     const sk = useSky.getState();
     const still = !sk.motion;
     const m = monthOf(sk.month);
-    const t = s.clock.elapsedTime;
+    const t = still ? 2 : s.clock.elapsedTime;
     const p = clamp(l.progress);
     const box = slot.el.getBoundingClientRect();
     const spot = (l.spot as HTMLElement | undefined)?.getBoundingClientRect();

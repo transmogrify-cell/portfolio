@@ -287,6 +287,7 @@ main { overflow-x: clip; }
   transform-origin: 85% 0; scale: 0.86; opacity: 0; visibility: hidden; transition: scale 0.45s var(--ease), opacity 0.25s, visibility 0s 0.3s;
   max-height: calc(100svh - 6rem); overflow-y: auto; overscroll-behavior: contain;
 }
+@media (max-width: 480px) { .dial { right: -3.5rem; } }
 .dial[data-open="true"] { scale: 1; opacity: 1; visibility: visible; transition: scale 0.5s var(--ease), opacity 0.2s; }
 .dial-x { position: absolute; right: 0.9rem; top: 0.9rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; cursor: pointer; }
 .dial-x:hover { background: #ffffff24; }
@@ -593,7 +594,7 @@ main { overflow-x: clip; }
 .foot h2 { margin: 1.1rem 0 0.3rem; font-size: 1.3rem; }
 .foot li { display: grid; grid-template-columns: 4fr 5fr 2.4fr 6fr; gap: 0.2rem 1.5rem; padding: 0.7rem 0; border-top: 1px solid #ffffff1a; line-height: 1.4; }
 .foot li > a { font-weight: 660; }
-.foot a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.foot a { display: inline-block; padding-block: 0.15rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); }
 .foot a:hover { color: var(--accent); }
 .foot > p { padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .foot details[open] { padding-bottom: 1.6rem; }
